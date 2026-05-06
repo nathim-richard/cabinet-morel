@@ -1,101 +1,185 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "Cabinet Morel Kinésithérapie — Lyon 6e",
+};
+
+const services = [
+  {
+    label: "Rééducation",
+    description:
+      "Post-chirurgie, traumatologie, neurologie. Protocoles personnalisés et suivi rigoureux du patient.",
+    icon: "🫀",
+  },
+  {
+    label: "Kinésithérapie du sport",
+    description:
+      "Prévention des blessures, récupération et optimisation des performances pour tous les niveaux.",
+    icon: "🏃",
+  },
+  {
+    label: "Rhumatologie & douleur",
+    description:
+      "Lombalgies, cervicalgies, arthrose. Approche globale combinant mobilisation et thérapie manuelle.",
+    icon: "💆",
+  },
+  {
+    label: "Drainage lymphatique",
+    description:
+      "Technique douce favorisant la circulation, utilisée en post-opératoire ou pour les insuffisances veineuses.",
+    icon: "🌊",
+  },
+  {
+    label: "Pédiatrie",
+    description:
+      "Accompagnement des enfants dès le plus jeune âge : torticolis, scoliose, troubles de la posture.",
+    icon: "🌱",
+  },
+  {
+    label: "Téléconsultation",
+    description:
+      "Consultations à distance pour le bilan, le suivi ou les conseils d'exercices à domicile.",
+    icon: "📱",
+  },
+];
+
+const trustItems = [
+  "Conventionné Secteur 1",
+  "Accès PMR",
+  "Parking disponible",
+  "Lyon 6e — Métro Foch",
+];
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <>
+      {/* Trust bar */}
+      <div className="bg-cream-dark border-b border-forest/8">
+        <div className="section-container py-3 flex flex-wrap gap-x-8 gap-y-1">
+          {trustItems.map((item) => (
+            <span key={item} className="flex items-center gap-2 text-xs text-muted tracking-wide">
+              <span className="w-1.5 h-1.5 rounded-full bg-forest-mid shrink-0" />
+              {item}
+            </span>
+          ))}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </div>
+
+      {/* Hero */}
+      <section className="section-container pt-16 pb-20 md:pt-28 md:pb-32">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+
+          <div>
+            <p className="section-eyebrow">Cabinet de kinésithérapie — Lyon</p>
+            <div className="w-10 h-0.5 bg-sand mb-6" />
+            <h1 className="font-serif text-display font-medium text-forest mb-6">
+              Retrouver le{" "}
+              <em className="text-forest-mid not-italic italic">mouvement</em>,<br />
+              à votre rythme.
+            </h1>
+            <p className="text-muted leading-relaxed mb-8 max-w-md">
+              Prise en charge personnalisée en rééducation, sport et rhumatologie.
+              Un accompagnement humain, dans un cabinet pensé pour votre confort.
+            </p>
+            <div className="flex flex-wrap gap-4 items-center">
+              <Link href="/contact" className="btn-primary">
+                Prendre rendez-vous
+              </Link>
+              <Link href="/prestations" className="btn-ghost">
+                Découvrir nos soins →
+              </Link>
+            </div>
+          </div>
+
+          {/* Hero image */}
+          <div className="relative rounded-lg overflow-hidden aspect-[4/3]">
+            <Image
+              src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80"
+              alt="Kinésithérapeute accompagnant un patient lors d'une séance de rééducation"
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 50vw"
+              priority
+            />
+            <div className="absolute inset-0 bg-forest/10" />
+            {/* Badge stats */}
+            <div className="absolute bottom-5 left-5 bg-cream/95 backdrop-blur-sm px-5 py-4 rounded-lg shadow-sm">
+              <p className="font-serif text-3xl font-medium text-forest leading-none">+1 200</p>
+              <p className="text-xs text-muted mt-1 tracking-wide">patients accompagnés</p>
+            </div>
+            <div className="absolute top-5 right-5 bg-cream/95 backdrop-blur-sm px-4 py-3 rounded-lg shadow-sm">
+              <p className="font-serif text-2xl font-medium text-forest leading-none">12 ans</p>
+              <p className="text-xs text-muted mt-1 tracking-wide">d&apos;expérience</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Specialty tags */}
+      <div className="bg-cream-dark border-y border-forest/8 py-4">
+        <div className="section-container flex flex-wrap gap-2">
+          {["Rééducation post-op", "Kinésithérapie du sport", "Rhumatologie", "Pédiatrie", "Drainage lymphatique", "Téléconsultation"].map(
+            (tag) => (
+              <span
+                key={tag}
+                className="border border-forest/20 rounded-full px-4 py-1.5 text-xs text-forest-mid tracking-wide"
+              >
+                {tag}
+              </span>
+            )
+          )}
+        </div>
+      </div>
+
+      {/* Services grid */}
+      <section className="py-20 md:py-24 bg-cream">
+        <div className="section-container">
+          <div className="mb-14">
+            <p className="section-eyebrow">Nos spécialités</p>
+            <h2 className="section-title max-w-lg">
+              Des soins adaptés à chaque situation
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-forest/10 border border-forest/10 rounded-lg overflow-hidden">
+            {services.map(({ label, description, icon }) => (
+              <div key={label} className="bg-cream p-6 md:p-8 hover:bg-cream-dark transition-colors duration-200">
+                <div className="w-10 h-10 bg-forest-light rounded-full flex items-center justify-center text-base mb-5">
+                  {icon}
+                </div>
+                <h3 className="font-serif text-xl font-medium text-forest mb-3">{label}</h3>
+                <p className="text-sm text-muted leading-relaxed">{description}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Link href="/prestations" className="btn-primary">
+              Toutes nos prestations
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA band */}
+      <section className="bg-forest py-12 md:py-16">
+        <div className="section-container text-center">
+          <h2 className="font-serif text-2xl md:text-4xl font-medium text-cream mb-4">
+            Prêt à reprendre soin de vous ?
+          </h2>
+          <p className="text-muted-light text-sm mb-8 max-w-md mx-auto leading-relaxed">
+            Contactez-nous pour un premier bilan ou pour toute question. Réponse sous 24 h.
+          </p>
+          <Link
+            href="/contact"
+            className="inline-block bg-cream text-forest text-xs tracking-widest uppercase px-6 py-3 rounded hover:bg-sand-light transition-colors duration-200"
+          >
+            Nous contacter
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }
